@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página oficial de Fragmento</title>
+    <!-- FAVICON EN SVG CON FONDO NEGRO Y TRAZOS BLANCOS (REEMPLAZA EL MUNDO DEL NAVEGADOR) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 500'%3E%3Crect width='500' height='500' fill='%23040406'/%3E%3Cg stroke='%23ffffff' stroke-width='10' fill='%23ffffff'%3E%3Crect x='20' y='20' width='130' height='120' /%3E%3Crect x='160' y='20' width='320' height='120' /%3E%3Crect x='20' y='150' width='130' height='330' /%3E%3Cpolygon points='160,150 310,150 235,225' /%3E%3Cpolygon points='160,150 235,225 160,300' /%3E%3Cpolygon points='310,150 235,225 310,300' /%3E%3Cpolygon points='160,300 235,225 310,300' /%3E%3Crect x='160' y='310' width='150' height='170' /%3E%3Crect x='320' y='150' width='160' height='140' /%3E%3Cpolygon points='320,310 480,310 480,480' /%3E%3Cpolygon points='320,310 320,480 480,480' /%3E%3C/g%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="muro.css">
+    <link rel="stylesheet" href="simulador.css">
+</head>
+<body>
+  <!-- PANTALLA DE CARGA -->
+  <div id="loader" class="loader-wrapper">
+    <div class="loader-content">
+      <svg class="logo-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="#000" stroke-width="8" fill="#f0f0f0">
+          <rect class="fragment f-top-left" x="10" y="10" width="140" height="130" />
+          <rect class="fragment f-top-right" x="160" y="10" width="330" height="130" />
+          <rect class="fragment f-bottom-left" x="10" y="150" width="140" height="340" />
+          <polygon class="fragment f-x-top" points="160,150 310,150 235,225" />
+          <polygon class="fragment f-x-left" points="160,150 235,225 160,300" />
+          <polygon class="fragment f-x-right" points="310,150 235,225 310,300" />
+          <polygon class="fragment f-x-bottom" points="160,300 235,225 310,300" />
+          <rect class="fragment f-mid-bottom" x="160" y="310" width="150" height="180" />
+          <rect class="fragment f-mid-right" x="320" y="150" width="170" height="150" />
+          <polygon class="fragment f-diag-top" points="320,310 490,310 490,490" />
+          <polygon class="fragment f-diag-bottom" points="320,310 320,490 490,490" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- FONDO GLOBAL FIJO -->
+  <div id="bg-space" data-theme="inicio" aria-hidden="true">
+    <div class="space-base-grad"></div>
+    <div class="space-glow glow-1"></div>
+    <div class="space-glow glow-2"></div>
+    <div class="space-glow glow-3"></div>
+    <div class="space-vignette"></div>
+
+    <div class="space-planet planet-1" data-speed="0.03"></div>
+    <div class="space-planet planet-2" data-speed="0.05"></div>
+    <div class="space-planet planet-3" data-speed="0.04"></div>
+
+    <svg class="space-orbit orbit-svg-1" viewBox="0 0 1000 600" data-speed="0.06">
+      <ellipse cx="500" cy="300" rx="450" ry="180" fill="none" stroke="currentColor" stroke-width="1" />
+      <circle r="4" fill="currentColor" class="orbit-dot dot-1" />
+    </svg>
+    <svg class="space-orbit orbit-svg-2" viewBox="0 0 1000 600" data-speed="0.08">
+      <ellipse cx="500" cy="300" rx="350" ry="240" fill="none" stroke="currentColor" stroke-width="1" />
+      <circle r="3.5" fill="currentColor" class="orbit-dot dot-2" />
+    </svg>
+
+    <div class="space-stars">
+      <span class="star s-1" style="top: 15%; left: 20%; animation-delay: 0s;"></span>
+      <span class="star s-2" style="top: 25%; left: 75%; animation-delay: 1.2s;"></span>
+      <span class="star s-1" style="top: 65%; left: 12%; animation-delay: 2.5s;"></span>
+      <span class="star s-2" style="top: 80%; left: 85%; animation-delay: 0.8s;"></span>
+      <span class="star s-1" style="top: 40%; left: 90%; animation-delay: 3.1s;"></span>
+      <span class="star s-2" style="top: 10%; left: 50%; animation-delay: 1.7s;"></span>
+      <span class="star s-1" style="top: 85%; left: 35%; animation-delay: 2.2s;"></span>
+    </div>
+
+    <div class="space-shapes" data-speed="0.12">
+      <svg class="g-shape shape-fill-1" viewBox="0 0 100 100"><polygon points="0,0 100,20 20,100" fill="currentColor" /></svg>
+      <svg class="g-shape shape-fill-2" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" fill="currentColor" /></svg>
+      <svg class="g-shape shape-fill-3" viewBox="0 0 100 100"><polygon points="20,10 100,10 80,90 0,90" fill="currentColor" /></svg>
+      <svg class="g-shape shape-fill-4" viewBox="0 0 100 100"><polygon points="50,0 100,100 0,100" fill="currentColor" /></svg>
+      <svg class="g-shape shape-stroke-1 shape-outline" viewBox="0 0 100 100"><rect x="15" y="15" width="70" height="70" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+      <svg class="g-shape shape-stroke-2 shape-outline" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+    </div>
+
+    <div class="space-school-elements" data-speed="0.15">
+      <svg class="school-el el-book" viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M50 15C35 10 15 15 5 22V65C15 58 35 53 50 65C65 53 85 58 95 65V22C85 15 65 10 50 15Z" />
+        <path d="M50 15V65" />
+      </svg>
+      <svg class="school-el el-cap" viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="50,10 95,30 50,50 5,30" />
+        <path d="M25 41V60C25 68 75 68 75 60V41" />
+        <path d="M82 34L90 55" />
+      </svg>
+      <svg class="school-el el-pencil" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="40,10 60,10 60,70 50,90 40,70" />
+        <line x1="40" y1="25" x2="60" y2="25" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- BARRA DE NAVEGACIÓN Y MENÚ LATERAL -->
+  <nav class="navbar">
+    <input type="checkbox" id="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+
+    <label for="menu-toggle" class="hamburger-btn" title="Menú" aria-label="Abrir menú" role="button" tabindex="0">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </label>
+
+    <label for="menu-toggle" class="menu-overlay" aria-hidden="true"></label>
+
+    <div class="sidebar-menu" role="navigation">
+      <div class="menu-header">
+        <span class="header-tag">// MENÚ</span>
+      </div>
+
+      <div class="geo-grid">
+        <a href="#inicio" class="geo-item">INICIO</a>
+        <a href="#problematica" class="geo-item">PROBLEMÁTICA</a>
+        <a href="#contenido" class="geo-item">CONTENIDO MULTIMEDIA</a>
+        <a href="#muro" class="geo-item">MURO DE EXPERIENCIAS</a>
+        <a href="#contactanos" class="geo-item">CONTÁCTANOS</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="main-container">
+
+    <!-- 01. INICIO (HERO) -->
+    <section id="inicio" class="landing-page page-inicio" data-section-theme="inicio">
+      <div class="landing-content reveal">
+        <p class="hero-subtitle-text">Tu historia no terminó, solo se</p>
+        <img src="IMG/Diseño fragmento1.webp" alt="Fragmento" class="hero-logotipo">
+        <a href="#problematica" class="cta-btn btn-purple">DESCUBRIR MÁS ↗</a>
+      </div>
+    </section>
+
+    <!-- 02. PROBLEMÁTICA / MISIÓN Y VISIÓN -->
+    <section id="problematica" class="landing-page page-problematica" data-section-theme="quienes-somos">
+      <div class="qs-bg-grid" aria-hidden="true"></div>
+
+      <div class="qs-main-header reveal">
+        <h2 class="section-title-big title-pink-glow">PROBLEMÁTICA</h2>
+        <span class="title-underline underline-pink"></span>
+        <p class="qs-intro">
+          La deserción académica en jóvenes no es solo una cifra fría; es una ruptura profunda en el proyecto de vida que trunca futuros. Cada año, miles de estudiantes abandonan las aulas enfrentando barreras socioeconómicas, emocionales y de orientación.
+        </p>
+      </div>
+
+      <div class="qs-reference-layout reveal">
+        <article class="qs-card stat-card-centered">
+          <div class="stat-card-grid">
+            <div class="stat-left">
+              <span class="stat-number glow-number" data-target="25">46%</span>
+              <span class="stat-label">Tasa de Deserción Juvenil</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-right">
+              <h3>¿De qué trata esta cifra?</h3>
+              <p>Mide el porcentaje crítico de estudiantes jóvenes que abandonan sus estudios antes de culminar su formación. Esta problemática limita oportunidades laborales, trunca proyectos de vida y perpetúa las brechas de desigualdad social.</p>
+              <span class="stat-source">Fuente: SPADIES (Sistema de Prevención y Análisis de la Deserción en las Instituciones de Educación Superior)</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="qs-mv-horizontal-container">
+        <!-- TARJETA DE MISIÓN -->
+        <article class="qs-card mv-horizontal-card reveal-left">
+          <div class="mv-h-img">
+            <video
+              src="VID/FRAGMENTO_ojo.mp4"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="auto"
+              aria-label="Animación en bucle de un ojo con iris fucsia y contorno cian que representa escuchar, visibilizar y acompañar"
+            ></video>
+            <div class="mv-h-overlay-right"></div>
+          </div>
+          <div class="mv-h-content">
+            <span class="qs-card-label">// MISIÓN</span>
+            <h3>Escuchar. Visibilizar. Acompañar.</h3>
+            <p>Diseñar narrativas que acompañen a estudiantes mediante herramientas audiovisuales, digitales e interactivas, para visibilizar la deserción y fortalecer la permanencia.</p>
+          </div>
+        </article>
+
+        <!-- TARJETA DE VISIÓN -->
+        <article class="qs-card mv-horizontal-card reveal-right">
+          <div class="mv-h-content">
+            <span class="qs-card-label">// VISIÓN</span>
+            <h3>Narrativas con impacto.</h3>
+            <p>Convertirnos en una iniciativa transmedia reconocida por contar historias educativas que fortalezcan la permanencia escolar a nivel regional y nacional.</p>
+          </div>
+          <div class="mv-h-img">
+            <video
+              src="VID/FRAGMENTO_conexiones.mp4"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="auto"
+              aria-label="Animación en bucle de nodos conectados y líneas punteadas en tonos cian y fucsia que representa narrativas conectadas con impacto"
+            ></video>
+            <div class="mv-h-overlay-left"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03. CONTENIDO MULTIMEDIA -->
+    <section id="contenido" class="landing-page page-contenido" data-section-theme="contenido">
+      <div class="header-decor reveal">
+        <div>
+          <h2 class="section-title-big title-blue-glow">CONTENIDO MULTIMEDIA</h2>
+          <span class="title-underline underline-blue"></span>
+        </div>
+      </div>
+
+      <div class="landing-content reveal">
+        <p class="landing-description">
+          Explora nuestros universos auditivos, piezas audiovisuales y experiencias digitales diseñadas para la inmersión total.
+        </p>
+
+        <!-- Tráiler Oficial -->
+        <article class="qs-card trailer-card">
+          <div class="trailer-header">
+            <span class="card-badge-cyan">// TRÁILER OFICIAL</span>
+            <h3>Tráiler Oficial</h3>
+          </div>
+          <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/ID_DE_TU_VIDEO" title="Tráiler Oficial Fragmento" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </article>
+
+        <!-- SIMULADOR GAMIFICADO DE DECISIONES -->
+        <div id="simulador" class="multimedia-section-title" data-num="01">
+          <h3>SIMULADOR DE DECISIONES</h3>
+          <p class="multimedia-section-subtitle">Toma de decisiones interactivas frente a los retos de la vida académica.</p>
+        </div>
+        
+        <div class="sim-contenedor-principal">
+          <div class="scenarios-container">
+            <div class="scenarios-grid">
+              <div class="sim-card" data-key="historia1">
+                <span class="sim-tag">ESCENARIO 01</span>
+                <div class="sim-pov-portada"><img src="IMG/Café acogedor con neones motivadores.webp" alt="Portada Escenario"></div>
+                <h3>La Presión Social y Familiar</h3>
+                <p>10 Pasos • Expectativas y salud mental</p>
+              </div>
+
+              <div class="sim-card" data-key="historia2">
+                <span class="sim-tag">ESCENARIO 02</span>
+                <div class="sim-pov-portada"><img src="IMG/Habitación Cyberpunk_ Cansancio Neón.webp" alt="Portada Escenario"></div>
+                <h3>Elegí Mal mi Carrera</h3>
+                <p>10 Pasos • Vocación y reorientación</p>
+              </div>
+
+              <div class="sim-card" data-key="historia3">
+                <span class="sim-tag">ESCENARIO 03</span>
+                <div class="sim-pov-portada"><img src="IMG/Dilemas bajo neón azul.webp" alt="Portada Escenario"></div>
+                <h3>Trabajar y Estudiar al Mismo Tiempo</h3>
+                <p>10 Pasos • Sobrecarga laboral y académica</p>
+              </div>
+
+              <div class="sim-card" data-key="historia4">
+                <span class="sim-tag">ESCENARIO 04</span>
+                <div class="sim-pov-portada"><img src="IMG/Estudiante agotado luz calida.webp" alt="Portada Escenario"></div>
+                <h3>Aislamiento y Falta de Redes de Apoyo</h3>
+                <p>10 Pasos • Integración y pertenencia</p>
+              </div>
+
+              <div class="sim-card" data-key="historia5">
+                <span class="sim-tag">ESCENARIO 05</span>
+                <div class="sim-pov-portada"><img src="IMG/Trabajadora agotada.webp" alt="Portada Escenario"></div>
+                <h3>Crisis Financiera e Inseguridad Económica</h3>
+                <p>10 Pasos • Auxilios y economía estudiantil</p>
+              </div>
+
+              <div class="sim-card" data-key="historia6">
+                <div class="sim-pov-portada"><img src="IMG/Agotada bajo luces de neón.webp" alt="Portada Escenario"></div>
+                <span class="sim-tag">ESCENARIO 06</span>
+                <h3>Salud Mental y Burnout Académico</h3>
+                <p>10 Pasos • Ansiedad y desgaste emocional</p>
+              </div>
+
+              <!-- TARJETA NUEVA: CUENTA TU HISTORIA -->
+              <div class="sim-card sim-card-especial" id="btn-abrir-cuenta-tu-historia">
+                <span class="sim-tag sim-tag-rosa">TU TURNO</span>
+                <h3>Cuenta tu historia</h3>
+                <p>Escribe tu experiencia de forma anónima y podría convertirse en una historia POV del simulador.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Podcasts -->
+        <div id="podcasts" class="multimedia-section-title" data-num="02">
+          <h3>PODCASTS & EXPERIENCIA SONORA</h3>
+          <p class="multimedia-section-subtitle">Conversaciones profundas y reflexiones sobre el recorrido estudiantil.</p>
+        </div>
+        <div class="podcasts-row">
+          <div class="podcast-card">
+            <span class="card-tag">EPISODIO 01</span>
+            <h4>"LO QUE HAY DETRÁS DE UNA DESICIÓN"- Fragmento</h4>
+            <div class="spotify-embed">
+              <iframe
+                src="https://open.spotify.com/embed/episode/1qRg5fi5Sd9NWhmt2JTDgi"
+                width="100%"
+                height="152"
+                frameborder="0"
+                allowtransparency="true"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+                title="Podcast 1">
+              </iframe>
+            </div>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="media-link-btn">VER EN YOUTUBE ↗</a>
+          </div>
+          <div class="podcast-card">
+            <span class="card-tag">EPISODIO 02</span>
+            <h4>Nombre del Podcast 2</h4>
+            <div class="spotify-embed">
+              <iframe
+                src="https://open.spotify.com/embed/episode/placeholder"
+                width="100%"
+                height="152"
+                frameborder="0"
+                allowtransparency="true"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+                title="Podcast 2">
+              </iframe>
+            </div>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="media-link-btn">VER EN YOUTUBE ↗</a>
+          </div>
+          <div class="podcast-card">
+            <span class="card-tag">EPISODIO 03</span>
+            <h4>Nombre del Podcast 3</h4>
+            <div class="spotify-embed">
+              <iframe
+                src="https://open.spotify.com/embed/episode/placeholder"
+                width="100%"
+                height="152"
+                frameborder="0"
+                allowtransparency="true"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+                title="Podcast 3">
+              </iframe>
+            </div>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="media-link-btn">VER EN YOUTUBE ↗</a>
+          </div>
+        </div>
+
+        <!-- Merchandising -->
+        <div id="merch" class="multimedia-section-title" data-num="03">
+          <h3>MERCHANDISING OFICIAL</h3>
+          <p class="multimedia-section-subtitle">Lleva contigo la identidad visual y el mensaje del proyecto.</p>
+        </div>
+        <div class="merch-grid">
+          <article class="merch-item" tabindex="0" role="button" data-merch="0" aria-label="Ver detalles de Hoodie Oficial Fragmento">
+            <img src="IMG/Modelo hoddie.webp" alt="Hoodie Oficial Fragmento">
+            <div class="merch-info">
+              <span class="merch-tag">// PRENDA</span>
+              <h4>HOODIE FRAGMENTO</h4>
+              <p>Buzo oversized con estampado reflectivo de la marca.</p>
+            </div>
+          </article>
+          <article class="merch-item" tabindex="0" role="button" data-merch="1" aria-label="Ver detalles de Camiseta Conceptual">
+            <img src="IMG/Modelo camiseta.webp" alt="Camiseta Oficial Fragmento">
+            <div class="merch-info">
+              <span class="merch-tag">// PRENDA</span>
+              <h4>CAMISETA CONCEPTUAL</h4>
+              <p>Camiseta 100% algodón con diseño tangram exclusivo.</p>
+            </div>
+          </article>
+          <article class="merch-item" tabindex="0" role="button" data-merch="2" aria-label="Ver detalles de Libreta de Apuntes">
+            <img src="IMG/Libreta 1.webp" alt="Libreta Oficial Fragmento">
+            <div class="merch-info">
+              <span class="merch-tag">// ACCESORIO</span>
+              <h4>LIBRETA DE APUNTES</h4>
+              <p>Cuaderno de tapa dura para plasmar tus propias ideas.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Redes Sociales -->
+        <div class="multimedia-section-title" data-num="04">
+          <h3>COMUNIDAD & REDES SOCIALES</h3>
+          <p class="multimedia-section-subtitle">Sigue de cerca nuestro contenido diario y transmedia.</p>
+        </div>
+        
+        <div class="social-cards-grid">
+          <!-- Tarjeta Instagram -->
+          <a href="https://www.instagram.com/tu_fragmento?cnvx=MTgzdWg5NmFraXl6Zg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-card-redirect instagram">
+            <div>
+              <div class="card-header-flex">
+                <div class="icon-container-redirect">
+                  <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </div>
+                <h3 class="card-title-redirect">INSTAGRAM</h3>
+              </div>
+              <p class="card-desc-redirect">Explora nuestros carruseles interactivos, el proceso creativo y piezas gráficas exclusivas de la campaña.</p>
+            </div>
+            <div class="card-cta-redirect">
+              <span>VISITAR PERFIL</span>
+              <span class="cta-arrow-redirect">↗</span>
+            </div>
+          </a>
+
+          <!-- Tarjeta TikTok -->
+          <a href="https://www.tiktok.com/@tufragmento_?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="social-card-redirect tiktok">
+            <div>
+              <div class="card-header-flex">
+                <div class="icon-container-redirect">
+                  <svg viewBox="0 0 24 24"><path d="M19.589 6.686a4.793 4.793 0 0 1-3.77-4.242V2h-3.445v13.672a2.896 2.896 0 0 1-5.201 1.743l-.002-.001.002-.001a2.895 2.895 0 0 1 3.144-4.43v-3.49a6.341 6.341 0 0 0-5.345 5.82 6.342 6.342 0 0 0 6.686 6.335 6.342 6.342 0 0 0 6.336-6.335V9.035a8.188 8.188 0 0 0 4.773 1.526V7.085a4.822 4.822 0 0 1-1.076-.399z"/></svg>
+                </div>
+                <h3 class="card-title-redirect">TIKTOK</h3>
+              </div>
+              <p class="card-desc-redirect">Mira los reels, tras bambalinas, avances del cortometraje y las micro-historias del proyecto.</p>
+            </div>
+            <div class="card-cta-redirect">
+              <span>VISITAR PERFIL</span>
+              <span class="cta-arrow-redirect">↗</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. MURO DE FRAGMENTOS -->
+    <section id="muro" class="landing-page page-muro" data-section-theme="muro">
+      <div class="header-decor reveal">
+        <div>
+          <h2 class="section-title-big title-muro-glow">MURO DE FRAGMENTOS</h2>
+          <span class="title-underline underline-muro"></span>
+        </div>
+      </div>
+
+      <div class="landing-content reveal">
+        <p class="landing-description">
+          Cada historia es una pieza de algo más grande. Comparte tu experiencia con la deserción o lo que te motivó a seguir, y recuerda a otros que no están solos.
+        </p>
+
+        <div class="muro-stats-bar">
+          <div class="muro-stat-item">
+            <span class="muro-stat-num" id="muro-count-frag">0</span>
+            <span class="muro-stat-label">Fragmentos compartidos</span>
+          </div>
+          <div class="muro-stat-item">
+            <span class="muro-stat-num" id="muro-count-apo">0</span>
+            <span class="muro-stat-label">Personas acompañadas</span>
+          </div>
+        </div>
+
+        <div class="muro-publish-card">
+          <h3>DEJA TU FRAGMENTO</h3>
+          <form id="muro-form-publicar" onsubmit="muroManejarEnvio(event)">
+            <div class="muro-form-group">
+              <label>Selecciona el tipo de fragmento:</label>
+              <div class="muro-chips-selector">
+                <button type="button" class="muro-chip-tipo active" data-tipo="Pensé en dejarlo">Pensé en dejarlo</button>
+                <button type="button" class="muro-chip-tipo" data-tipo="Volví a empezar">Volví a empezar</button>
+                <button type="button" class="muro-chip-tipo" data-tipo="Lo que me motivó">Lo que me motivó</button>
+                <button type="button" class="muro-chip-tipo" data-tipo="Para quien lo necesita">Para quien lo necesita</button>
+              </div>
+            </div>
+
+            <div class="muro-form-group">
+              <label for="muro-input-texto">¿Qué te hizo dudar? ¿Qué te ayudó a seguir? ¿Qué le dirías a alguien que hoy se siente así?</label>
+              <textarea id="muro-input-texto" class="muro-form-control" rows="4" minlength="40" maxlength="600" placeholder="Escribe tu vivencia aquí..." required></textarea>
+              <div class="muro-char-counter"><span id="muro-current-chars">0</span>/600</div>
+            </div>
+
+            <div class="muro-form-group">
+              <label>Elige una forma tangram de acento:</label>
+              <div class="muro-tangram-selector">
+                <label class="muro-tangram-option"><input type="radio" name="tangram" value="triangulo" checked> <span class="muro-shape-icon triangulo"></span> Triángulo</label>
+                <label class="muro-tangram-option"><input type="radio" name="tangram" value="cuadrado"> <span class="muro-shape-icon cuadrado"></span> Cuadrado</label>
+                <label class="muro-tangram-option"><input type="radio" name="tangram" value="rombo"> <span class="muro-shape-icon rombo"></span> Rombo</label>
+              </div>
+            </div>
+
+            <input type="text" id="muro-hp-field" style="display:none !important;" tabindex="-1" autocomplete="off">
+
+            <div class="muro-aviso-privacidad">
+              ⚠️ Es anónimo: no pidas ni escribas nombres, teléfonos, correos, redes ni nombres de instituciones o personas.
+            </div>
+
+            <div class="muro-form-group muro-checkbox-flex">
+              <label>
+                <input type="checkbox" id="muro-check-revisado" required> Entiendo que mi mensaje será revisado antes de publicarse.
+              </label>
+            </div>
+
+            <div id="muro-form-feedback" class="muro-oculto"></div>
+
+            <button type="submit" class="muro-btn-publicar">PUBLICAR MI FRAGMENTO</button>
+          </form>
+        </div>
+
+        <div class="muro-filtros-bar">
+          <div class="muro-chips-filtro" id="muro-chips-filtro">
+            <button class="muro-filtro-btn active" data-filtro="todos">Todos</button>
+            <button class="muro-filtro-btn" data-filtro="Pensé en dejarlo">Pensé en dejarlo</button>
+            <button class="muro-filtro-btn" data-filtro="Volví a empezar">Volví a empezar</button>
+            <button class="muro-filtro-btn" data-filtro="Lo que me motivó">Lo que me motivó</button>
+            <button class="muro-filtro-btn" data-filtro="Para quien lo necesita">Para quien lo necesita</button>
+          </div>
+          <div class="muro-orden-select-wrapper">
+            <select id="muro-select-orden" class="muro-form-control">
+              <option value="recientes">Más recientes</option>
+              <option value="acompanados">Más acompañados</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="muro-grid-tarjetas" class="muro-grid-masonry" aria-live="polite"></div>
+
+        <div class="muro-paginacion-container">
+          <button id="muro-btn-ver-mas" class="muro-btn-secundario" onclick="muroCargarMas()">Ver más fragmentos</button>
+        </div>
+
+        <div class="muro-banda-ayuda">
+          <h4>¿Necesitas apoyo profesional?</h4>
+          <p>Este muro es un espacio de acompañamiento entre estudiantes; no reemplaza la atención profesional. Si estás pasando un momento difícil:</p>
+          <div class="muro-ayuda-telefonos">
+            <span>📞 Línea 106 (Salud mental, gratuita, 24 horas)</span>
+            <span>🚨 123 (Emergencias)</span>
+            <span class="muro-ayuda-institucion">🏛️ Bienestar universitario de tu institución</span>
+          </div>
+        </div>
+
+        <div class="muro-puente-simulador">
+          <a href="#simulador">¿Quieres que tu historia sea un POV del simulador? Cuéntala de forma anónima allí →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. CONTACTO -->
+    <section id="contactanos" class="landing-page page-contactanos" data-section-theme="contactanos">
+      <div class="header-decor reveal">
+        <div>
+          <h2 class="section-title-big title-violet-glow">CONTÁCTANOS</h2>
+          <span class="title-underline underline-violet"></span>
+        </div>
+      </div>
+
+      <div class="landing-content reveal">
+        <p class="landing-description">
+          ¿Tienes una idea que necesita expandirse? Hablemos sobre tu próximo proyecto o colaboración.
+        </p>
+
+        <div class="contact-wrapper">
+          <div class="contact-info-card">
+            <h3>CONECTA CON FRAGMENTO</h3>
+            <p>¿Tienes dudas sobre el proyecto, sugerencias o quieres colaborar con la iniciativa? Escríbenos.</p>
+            <div class="contact-methods">
+              <div class="contact-method-item">
+                <div class="method-icon">✉</div>
+                <div class="method-details">
+                  <span>CORREO ELECTRÓNICO</span>
+                  <strong>tufragmento@gmail.com</strong>
+                </div>
+              </div>
+              <div class="contact-method-item">
+                <div class="method-icon">📍</div>
+                <div class="method-details">
+                  <span>UBICACIÓN</span>
+                  <strong>Chía, Cundinamarca - Colombia</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <form class="contact-form" id="contactForm">
+              <div class="form-group">
+                <label for="name">Nombre Completo</label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Tu nombre" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Correo Electrónico</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="tu@email.com" required>
+              </div>
+              <div class="form-group">
+                <label for="asunto">Asunto</label>
+                <input type="text" id="asunto" name="asunto" class="form-control" placeholder="¿De qué trata tu mensaje?">
+              </div>
+              <div class="form-group">
+                <label for="message">Mensaje</label>
+                <textarea id="message" name="message" class="form-control" placeholder="Escribe tu mensaje aquí..." required></textarea>
+              </div>
+              <div id="formFeedback"></div>
+              <button type="submit" class="btn-submit">ENVIAR MENSAJE</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER FRAGMENTO -->
+    <footer class="site-footer">
+      <div class="footer-decor-shapes" aria-hidden="true">
+        <svg class="footer-shape shape-tri" viewBox="0 0 100 100"><polygon points="0,100 50,0 100,100" fill="currentColor"/></svg>
+      </div>
+
+      <div class="footer-container">
+        <!-- Columna 1: Marca y Redes -->
+        <div class="footer-col footer-col-brand">
+          <img src="IMG/Diseño fragmento1.webp" alt="Fragmento Logo" class="footer-logo">
+          <p class="footer-tagline">Tu historia no terminó, solo se fragmentó.</p>
+          <div class="footer-social-buttons">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn instagram" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn tiktok" aria-label="TikTok">
+              <svg viewBox="0 0 24 24"><path d="M19.589 6.686a4.793 4.793 0 0 1-3.77-4.242V2h-3.445v13.672a2.896 2.896 0 0 1-5.201 1.743l-.002-.001.002-.001a2.895 2.895 0 0 1 3.144-4.43v-3.49a6.341 6.341 0 0 0-5.345 5.82 6.342 6.342 0 0 0 6.686 6.335 6.342 6.342 0 0 0 6.336-6.335V9.035a8.188 8.188 0 0 0 4.773 1.526V7.085a4.822 4.822 0 0 1-1.076-.399z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna 2: Navegación -->
+        <nav class="footer-col" aria-label="Navegación del pie de página">
+          <h4 class="footer-title">// NAVEGACIÓN</h4>
+          <ul class="footer-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#problematica">Problemática</a></li>
+            <li><a href="#contenido">Contenido Multimedia</a></li>
+            <li><a href="#muro">Muro de experiencias</a></li>
+            <li><a href="#contactanos">Contáctanos</a></li>
+          </ul>
+        </nav>
+
+        <!-- Columna 3: Contenido -->
+        <div class="footer-col">
+          <h4 class="footer-title">// CONTENIDO</h4>
+          <ul class="footer-links">
+            <li><a href="#simulador">Simulador</a></li>
+            <li><a href="#podcasts">Podcasts</a></li>
+            <li><a href="#merch">Merchandising</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 4: Comunidad -->
+        <div class="footer-col">
+          <h4 class="footer-title">// COMUNIDAD</h4>
+          <ul class="footer-links">
+            <li><a href="https://spotify.com" target="_blank" rel="noopener">Spotify Podcast</a></li>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a></li>
+            <li><a href="https://youtube.com" target="_blank" rel="noopener">YouTube Channel</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Franja de apoyo unificada -->
+      <div class="footer-support-banner">
+        <p>¿Necesitas apoyo? <strong>Línea 106</strong> (salud mental, 24 h) · <strong>123</strong> (emergencias)</p>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 FRAGMENTO. Todos los derechos reservados.</p>
+        <a href="productora.html" class="muro-link-sunset">Una producción de Sun Set Studios</a>
+        <button type="button" class="footer-ai-btn" id="openAiCreditModal" aria-haspopup="dialog" aria-controls="aiCreditModal">
+          ✦ Realizado con ayuda de IA
+        </button>
+        <a href="#inicio" class="footer-back-to-top">↑ VOLVER ARRIBA</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL INFORMATIVO DE APOYO CON IA -->
+  <div class="ai-credit-modal" id="aiCreditModal" aria-hidden="true">
+    <div class="ai-credit-panel" role="dialog" aria-modal="true" aria-labelledby="aiCreditTitle">
+      <button type="button" class="ai-credit-close" id="closeAiCreditModal" aria-label="Cerrar nota de inteligencia artificial">&times;</button>
+      <span class="ai-credit-badge">// TRANSPARENCIA CREATIVA</span>
+      <h3 id="aiCreditTitle">Apoyo de Inteligencia Artificial</h3>
+      <p>
+        Esta página web del proyecto transmedia <strong>FRAGMENTO</strong> fue desarrollada con el apoyo de herramientas de inteligencia artificial como asistencia técnica y creativa para estructurar código, refinar estilos e iterar prototipos, bajo la dirección y curaduría del equipo del proyecto.
+      </p>
+    </div>
+  </div>
+
+  <!-- VENTANA DE DETALLE DE MERCHANDISING -->
+  <div class="merch-modal" id="merchModal" aria-hidden="true">
+    <div class="merch-panel" role="dialog" aria-modal="true" aria-labelledby="merchTitle">
+      <button class="merch-close" id="merchClose" aria-label="Cerrar">&times;</button>
+      <div class="merch-gallery">
+        <div class="merch-main" id="merchStage">
+          <img id="merchMain" src="IMG/" alt="">
+          <button type="button" class="merch-arrow merch-prev" id="merchPrev" aria-label="Foto anterior">&#10094;</button>
+          <button type="button" class="merch-arrow merch-next" id="merchNext" aria-label="Foto siguiente">&#10095;</button>
+        </div>
+        <div class="merch-controls" id="merchControls">
+          <div class="merch-dots" id="merchDots"></div>
+          <span class="merch-counter" id="merchCounter">01 / 01</span>
+        </div>
+      </div>
+      <div class="merch-detail">
+        <span class="merch-tag" id="merchTag"></span>
+        <h3 id="merchTitle"></h3>
+        <p class="merch-desc" id="merchDesc"></p>
+        <div class="merch-price-box">
+          <span class="merch-price-label">// PRECIO</span>
+          <span class="merch-price" id="merchPrice"></span>
+        </div>
+        <div class="merch-contact">
+          <span class="merch-price-label">// PÍDELA</span>
+          <a class="merch-btn merch-btn-main" id="merchInstagram" target="_blank" rel="noopener">ESCRIBIR POR INSTAGRAM ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE PREVIEW DEL SIMULADOR -->
+  <div id="sim-modal-preview" class="sim-modal sim-oculto" aria-hidden="true">
+    <div class="sim-modal-contenido" role="dialog" aria-modal="true">
+      <div class="sim-modal-banner" id="sim-modal-banner-container">
+        <img id="sim-modal-img" src="" alt="Portada del escenario">
+        <div class="sim-modal-banner-overlay"></div>
+      </div>
+      <div class="sim-modal-inner-padding">
+        <span id="sim-modal-tag" class="sim-tag"></span>
+        <h3 id="sim-modal-titulo"></h3>
+        <p id="sim-modal-descripcion"></p>
+        <div class="sim-modal-botones">
+          <button class="sim-btn-primary" onclick="iniciarExperienciaPOV()">Comenzar Historia</button>
+          <button class="sim-btn-secondary" onclick="cerrarSimModal()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERFAZ POV DEL SIMULADOR -->
+  <div id="sim-interfaz-pov" class="sim-interfaz-pov sim-oculto" aria-hidden="true">
+    <div class="sim-pov-contenido" role="dialog" aria-modal="true">
+      <div class="sim-pov-header">
+        <h3 id="sim-pov-historia-titulo"></h3>
+        <button class="sim-btn-salir-pov" onclick="salirPOV()" aria-label="Salir">&times;</button>
+      </div>
+      <p id="sim-pov-texto-narrativa"></p>
+      <div id="sim-pov-opciones"></div>
+
+      <div id="sim-seccion-final-extra" class="sim-oculto">
+        <div id="sim-alerta-descuento" class="sim-alerta-descuento"></div>
+        <div class="sim-comentarios-wrapper">
+          <h4>COMENTARIOS ANÓNIMOS</h4>
+          <form id="sim-form-comentario" onsubmit="enviarComentarioUser(event)">
+            <div class="sim-form-group">
+              <textarea id="sim-input-comentario" placeholder="Escribe tu comentario anónimo (máximo 280 caracteres)..." maxlength="280" rows="3" required></textarea>
+              <div class="sim-contador-caracteres"><span id="sim-char-count">0</span>/280</div>
+            </div>
+            <div class="sim-acciones-finales">
+              <button type="submit" class="sim-btn-primary">Publicar comentario</button>
+              <button type="button" class="sim-btn-salir-secundario" onclick="salirPOV()">Salir</button>
+            </div>
+          </form>
+          <div id="sim-lista-comentarios" class="sim-lista-comentarios"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CUENTA TU HISTORIA -->
+  <div id="sim-modal-cuenta-historia" class="sim-modal sim-oculto" aria-hidden="true">
+    <div class="sim-modal-contenido" role="dialog" aria-modal="true">
+      <span class="sim-tag sim-tag-rosa">ANÓNIMO</span>
+      <h3>Cuenta tu historia</h3>
+      <p class="sim-modal-desc-aviso">No escribas tu nombre ni datos personales tuyos o de otras personas. Tu historia es anónima.</p>
+      
+      <form id="sim-form-cuenta-historia" onsubmit="enviarHistoriaAnidada(event)">
+        <div class="sim-form-group">
+          <label for="sim-tema-historia">Tema principal (opcional):</label>
+          <select id="sim-tema-historia" class="sim-form-control">
+            <option value="Presión social y familiar">Presión social y familiar</option>
+            <option value="Elegí mal mi carrera">Elegí mal mi carrera</option>
+            <option value="Trabajar y estudiar">Trabajar y estudiar</option>
+            <option value="Aislamiento">Aislamiento</option>
+            <option value="Crisis financiera">Crisis financiera</option>
+            <option value="Salud mental">Salud mental</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="sim-form-group">
+          <label for="sim-texto-historia-user">Tu experiencia (100 a 1500 caracteres):</label>
+          <textarea id="sim-texto-historia-user" class="sim-form-control" rows="5" minlength="100" maxlength="1500" placeholder="Escribe aquí tu vivencia..." required></textarea>
+          <div class="sim-contador-caracteres"><span id="sim-historia-count">0</span>/1500</div>
+        </div>
+
+        <div class="sim-form-group sim-checkbox-group">
+          <label>
+            <input type="checkbox" id="sim-check-acepto" required> Acepto que mi historia pueda ser adaptada como una historia POV del simulador.
+          </label>
+        </div>
+
+        <div id="sim-feedback-historia" class="sim-oculto"></div>
+
+        <div class="sim-modal-botones">
+          <button type="submit" class="sim-btn-primary">Enviar historia</button>
+          <button type="button" class="sim-btn-secondary" onclick="cerrarModalCuentaHistoria()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <audio id="audio-simulador" loop preload="auto">
+    <source src="AUD/NineInchNailsTRONAresTheme..mp3" type="audio/mpeg">
+    Tu navegador no soporta elementos de audio.
+  </audio>
+
+  <script src="script.js"></script>
+  <script src="simulador.js"></script>
+  <script src="muro.js"></script>
+</body>
+</html>

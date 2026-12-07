@@ -1,0 +1,532 @@
+//* ==========================================================
+   FRAGMENTO — HOJA DE ESTILOS DEL MURO (muro.css)
+   ========================================================== */
+
+.page-muro {
+  background-color: transparent;
+}
+
+.title-muro-glow {
+  text-shadow: 0 0 12px rgba(139, 0, 255, 0.9), 0 0 26px rgba(0, 210, 255, 0.6);
+}
+
+.underline-muro {
+  background: linear-gradient(90deg, transparent, #8b00ff, #00d2ff, transparent);
+}
+
+/* --- Barra de Estadísticas --- */
+.muro-stats-bar {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 35px;
+  width: 100%;
+}
+
+.muro-stat-item {
+  background: rgba(10, 10, 18, 0.85);
+  border: 1px solid rgba(139, 0, 255, 0.4);
+  padding: 20px 35px;
+  text-align: center;
+  border-radius: 20px;
+}
+
+.muro-stat-num {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #00d2ff;
+  display: block;
+  text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+}
+
+.muro-stat-label {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: #b5b5c0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* --- Tarjeta para Publicar (Bordes suaves orgánicos) --- */
+.muro-publish-card {
+  background: rgba(10, 10, 18, 0.9);
+  border: 1px solid rgba(0, 210, 255, 0.4);
+  padding: 35px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 40px auto;
+  text-align: left;
+  border-radius: 26px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+}
+
+.muro-publish-card h3 {
+  font-size: 1.4rem;
+  color: #fff;
+  margin-bottom: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.muro-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.muro-form-group label {
+  font-family: monospace;
+  font-size: 0.78rem;
+  color: #d1d1e0;
+  letter-spacing: 1px;
+}
+
+.muro-chips-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.muro-chip-tipo {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #d1d1e0;
+  padding: 8px 18px;
+  font-size: 0.8rem;
+  font-family: monospace;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border-radius: 999px;
+}
+
+.muro-chip-tipo:hover {
+  border-color: #00d2ff;
+  color: #fff;
+}
+
+.muro-chip-tipo.active {
+  background: rgba(0, 210, 255, 0.2);
+  border-color: #00d2ff;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+}
+
+.muro-form-control {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 14px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  resize: vertical;
+}
+
+.muro-form-control:focus {
+  border-color: #8b00ff;
+  box-shadow: 0 0 15px rgba(139, 0, 255, 0.3);
+}
+
+.muro-char-counter {
+  font-family: monospace;
+  font-size: 0.72rem;
+  color: #808090;
+  text-align: right;
+}
+
+.muro-tangram-selector {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.muro-tangram-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #d1d1e0;
+  cursor: pointer;
+}
+
+.muro-shape-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background: #00d2ff;
+}
+
+.muro-shape-icon.triangulo {
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  background: #b366ff;
+}
+
+.muro-shape-icon.cuadrado {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  background: #00d2ff;
+}
+
+.muro-shape-icon.rombo {
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  background: #5ef0c4;
+}
+
+.muro-aviso-privacidad {
+  font-size: 0.78rem;
+  color: #f0ad4e;
+  background: rgba(240, 173, 78, 0.1);
+  border-left: 3px solid #f0ad4e;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.muro-checkbox-flex label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: #d1d1e0;
+  cursor: pointer;
+}
+
+.muro-form-feedback {
+  font-size: 0.85rem;
+  font-family: monospace;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.muro-form-feedback.success {
+  background: rgba(0, 255, 136, 0.1);
+  border: 1px solid #00ff88;
+  color: #00ff88;
+}
+
+.muro-form-feedback.error {
+  background: rgba(255, 51, 102, 0.1);
+  border: 1px solid #ff3366;
+  color: #ff3366;
+}
+
+.muro-btn-publicar {
+  background: rgba(139, 0, 255, 0.25);
+  border: 1px solid #8b00ff;
+  border-radius: 14px;
+  color: #fff;
+  padding: 12px 30px;
+  font-weight: bold;
+  font-family: monospace;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.muro-btn-publicar:hover {
+  background: #8b00ff;
+  box-shadow: 0 0 20px rgba(139, 0, 255, 0.6);
+}
+
+/* --- Barra de Filtros y Orden --- */
+.muro-filtros-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+  width: 100%;
+  max-width: 1100px;
+}
+
+.muro-chips-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.muro-filtro-btn {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  color: #a0a0b0;
+  padding: 6px 16px;
+  font-size: 0.78rem;
+  font-family: monospace;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.muro-filtro-btn:hover {
+  color: #fff;
+  border-color: #00d2ff;
+}
+
+.muro-filtro-btn.active {
+  background: rgba(0, 210, 255, 0.15);
+  border-color: #00d2ff;
+  color: #fff;
+}
+
+.muro-orden-select-wrapper select {
+  background: #0b0c14;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  color: #fff;
+  padding: 8px 14px;
+  font-family: monospace;
+  font-size: 0.8rem;
+  outline: none;
+  cursor: pointer;
+}
+
+/* --- Cuadrícula Masonry (Tarjetas de fragmentos con bordes suaves) --- */
+.muro-grid-masonry {
+  column-count: 3;
+  column-gap: 25px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 30px auto;
+}
+
+.muro-card {
+  break-inside: avoid;
+  margin-bottom: 25px;
+  background: rgba(10, 10, 18, 0.9);
+  border: 1px solid rgba(139, 0, 255, 0.35);
+  padding: 24px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: 26px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.muro-card:hover {
+  transform: translateY(-4px);
+  border-color: #00d2ff;
+  box-shadow: 0 12px 30px rgba(0, 210, 255, 0.2);
+}
+
+.muro-card.en-revision {
+  border-left: 4px solid #f0ad4e !important;
+  background: rgba(240, 173, 78, 0.05) !important;
+}
+
+.muro-card.tangram-triangulo { border-left: 4px solid #b366ff; }
+.muro-card.tangram-cuadrado { border-left: 4px solid #00d2ff; }
+.muro-card.tangram-rombo { border-left: 4px solid #5ef0c4; }
+
+.muro-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.muro-card-tag {
+  font-family: monospace;
+  font-size: 0.7rem;
+  color: #00d2ff;
+  background: rgba(0, 210, 255, 0.1);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 210, 255, 0.3);
+}
+
+.muro-card-revision {
+  font-family: monospace;
+  font-size: 0.68rem;
+  color: #f0ad4e;
+  background: rgba(240, 173, 78, 0.15);
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid #f0ad4e;
+}
+
+.muro-card-equipo {
+  font-family: monospace;
+  font-size: 0.68rem;
+  color: #b366ff;
+  background: rgba(179, 102, 255, 0.15);
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid #b366ff;
+}
+
+.muro-card-texto {
+  font-size: 0.9rem;
+  color: #d1d1e0;
+  line-height: 1.6;
+}
+
+.muro-btn-leermas {
+  background: none;
+  border: none;
+  color: #00d2ff;
+  font-size: 0.78rem;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  font-family: monospace;
+}
+.muro-btn-leermas:hover { text-decoration: underline; }
+
+.muro-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 12px;
+  margin-top: 4px;
+}
+
+.muro-btn-reaccion {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  color: #d1d1e0;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-family: monospace;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.muro-btn-reaccion:hover, .muro-btn-reaccion.reaccionado {
+  background: rgba(255, 0, 127, 0.2);
+  border-color: #ff007f;
+  color: #fff;
+}
+
+.muro-btn-reportar {
+  background: none;
+  border: none;
+  color: #808090;
+  font-size: 0.72rem;
+  font-family: monospace;
+  cursor: pointer;
+}
+.muro-btn-reportar:hover { color: #ff3366; }
+
+/* --- Paginación y Botón Ver Más --- */
+.muro-paginacion-container {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.muro-btn-secundario {
+  background: transparent;
+  border: 1px solid #00d2ff;
+  border-radius: 12px;
+  color: #00d2ff;
+  padding: 10px 24px;
+  font-family: monospace;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.muro-btn-secundario:hover {
+  background: #00d2ff;
+  color: #05040a;
+  box-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
+}
+
+/* --- Banda de Ayuda y Puente --- */
+.muro-banda-ayuda {
+  background: rgba(139, 0, 255, 0.08);
+  border: 1px solid rgba(139, 0, 255, 0.35);
+  border-radius: 22px;
+  padding: 25px;
+  width: 100%;
+  max-width: 900px;
+  margin: 40px auto 20px auto;
+  text-align: center;
+}
+
+.muro-banda-ayuda h4 {
+  color: #fff;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.muro-banda-ayuda p {
+  color: #b5b5c0;
+  font-size: 0.88rem;
+  margin-bottom: 15px;
+}
+
+.muro-ayuda-telefonos {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: #00d2ff;
+}
+
+.muro-puente-simulador {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.muro-puente-simulador a {
+  color: #E57D4E;
+  text-decoration: none;
+  font-family: monospace;
+  font-size: 0.88rem;
+  font-weight: bold;
+  transition: opacity 0.2s ease;
+}
+.muro-puente-simulador a:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.muro-link-sunset {
+  color: #E57D4E !important;
+  text-decoration: none;
+}
+.muro-link-sunset:hover {
+  text-decoration: underline;
+}
+
+/* --- Responsividad para celular y tablet --- */
+@media (max-width: 900px) {
+  .muro-grid-masonry {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .muro-grid-masonry {
+    column-count: 1;
+  }
+  .muro-stats-bar {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .muro-filtros-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .muro-ayuda-telefonos {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .muro-card, .muro-chip-tipo, .muro-btn-publicar {
+    transition: none !important;
+    transform: none !important;
+  }
+}
